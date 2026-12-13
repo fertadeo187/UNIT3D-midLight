@@ -1,6 +1,5 @@
-
-/* midLight - Test de carga */
-
-html {
-    outline: 8px solid magenta !important;
+html,
+body,
+body > div {
+    background: #7B807D !important;
 }
