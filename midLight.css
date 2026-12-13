@@ -1,11 +1,6 @@
 
-/*
- * midLight - UNIT3D Custom Theme
- * Version: 0.1.0
- * Initial background test
- */
+/* midLight - Test de carga */
 
-/* General page background */
-body {
-    background-color: #7B807D !important;
+html {
+    outline: 8px solid magenta !important;
 }
