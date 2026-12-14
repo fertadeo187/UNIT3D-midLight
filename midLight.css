@@ -1195,3 +1195,262 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ========================================================================== 
+ * midLight v0.2.0 — contrast, typography and surface correction
+ * Appended overrides: these intentionally take precedence over earlier rules.
+ * ======================================================================== */
+
+:root {
+  --text-color: #303B40;
+  --body-bg: #CFD4D2;
+  --body-fg: #303B40;
+
+  --top-nav-bg: #DDE1DE;
+  --top-nav-box-shadow: 0 2px 8px rgba(38, 52, 58, .10);
+  --top-nav-dropdown-fg: #35434A;
+  --top-nav-dropdown-hover-fg: #315F78;
+  --top-nav-dropdown-hover-bg: #C8D0CE;
+  --top-nav-dropdown-menu-bg: #E5E8E5;
+  --top-nav-dropdown-menu-border: 1px solid #B8C2BF;
+  --top-nav-dropdown-menu-item-fg: #35434A;
+  --top-nav-dropdown-menu-item-hover-fg: #244F68;
+  --top-nav-dropdown-menu-item-hover-bg: #D2D9D6;
+  --top-nav-dropdown-menu-item-icon-fg: #52646B;
+  --top-nav-dropdown-menu-item-icon-bg: #D3DAD7;
+  --top-nav-ratio-bar-fg: #35434A;
+  --top-nav-icon-bar-icon-bg: #D0D8D5;
+  --top-nav-icon-bar-icon-fg: #40545D;
+  --top-nav-icon-bar-icon-hover-bg: #BECBC7;
+  --top-nav-icon-bar-icon-hover-fg: #244F68;
+  --top-nav-stats-fg: #43545B;
+  --top-nav-toggle-fg: #43545B;
+
+  --footer-bg: #C2CAC7;
+  --footer-hr-fg: #AEBAB6;
+
+  --panel-bg: #E1E5E2;
+  --panel-fg: #303B40;
+  --panel-head-bg: #C5CECB;
+  --panel-head-fg: #293940;
+  --panel-border: 1px solid #B7C2BE;
+  --panel-box-shadow: 0 2px 8px rgba(35, 48, 54, .08);
+
+  --data-table-fg: #303B40;
+  --data-table-th-bg: #C5CECB;
+  --data-table-tr-odd-bg: #E1E5E2;
+  --data-table-tr-even-bg: #D5DCDA;
+  --data-table-tr-hover-bg: #C9D4D0;
+  --data-table-tr-border: 1px solid #BEC9C5;
+
+  --torrent-card-bg: #E1E5E2;
+  --torrent-card-fg: #303B40;
+  --torrent-card-head-bg: #C5CECB;
+  --torrent-card-head-fg: #293940;
+  --torrent-card-link-fg: #263E4B;
+  --torrent-card-genre-fg: #52646B;
+
+  --torrent-group-bg: #D5DCDA;
+  --torrent-group-header-bg: #C5CECB;
+  --torrent-group-text: #303B40;
+  --torrent-group-text-muted: #59696F;
+
+  --user-stat-card-bg: #E1E5E2;
+  --user-stat-card-fg: #303B40;
+  --user-stat-card-border: 1px solid #B7C2BE;
+  --user-stat-card-box-shadow: 0 2px 8px rgba(35,48,54,.08);
+
+  --post-bg: #E1E5E2;
+  --post-fg: #303B40;
+  --post-head-bg: #C5CECB;
+  --post-head-fg: #293940;
+  --post-toolbar-bg: #D1D9D6;
+  --post-toolbar-fg: #43545B;
+  --post-aside-bg: #D1D9D6;
+  --post-aside-fg: #303B40;
+
+  --dialog-bg: #E1E5E2;
+  --dialog-fg: #303B40;
+  --dialog-head-bg: #C5CECB;
+  --dialog-head-fg: #293940;
+
+  --article-card-bg: #E1E5E2;
+  --article-card-fg: #303B40;
+  --article-card-head-fg: #293940;
+  --article-card-time-fg: #59696F;
+
+  --quick-search-bg: #E1E5E2;
+  --quick-search-fg: #303B40;
+  --quick-search-result-bg: #E1E5E2;
+  --quick-search-result-fg: #303B40;
+  --quick-search-result-hover-bg: #D1D9D6;
+  --quick-search-result-hover-fg: #263E4B;
+
+  --secondary-nav-bg: #D5DCDA;
+  --secondary-nav-tab-fg: #43545B;
+  --secondary-nav-tab-hover-fg: #244F68;
+  --secondary-nav-tab-menu-bg: #E1E5E2;
+  --secondary-nav-tab-menu-fg: #303B40;
+
+  --meta-dropdown-bg: rgba(225,229,226,.98);
+  --meta-dropdown-fg: #35434A;
+  --meta-dropdown-hover-fg: #244F68;
+  --meta-description-fg: #303B40;
+  --meta-popup-bg: #E1E5E2;
+  --meta-popup-fg: #43545B;
+
+  --input-text-fg: #303B40;
+  --select-fg: #303B40;
+  --textarea-fg: #303B40;
+  --option-bg: #E1E5E2;
+  --option-fg: #303B40;
+  --paginate-bg: #D5DCDA;
+  --paginate-bg-hover: #C5CECB;
+  --paginate-bg-current: #E1E5E2;
+  --paginate-fg: #35434A;
+  --paginate-fg-disabled: #899692;
+
+  --message-bubble-bg: #D5DCDA;
+  --message-bubble-fg: #303B40;
+  --chatbox-message-bg: #E1E5E2;
+  --chatbox-users-bg: #D5DCDA;
+  --fieldset-fg: #35434A;
+  --label-fg: #43545B;
+  --legend-fg: #43545B;
+}
+
+/* Use one neutral, readable typeface throughout. Preserve icon fonts. */
+html, body {
+  background: #CFD4D2 !important;
+  color: #303B40 !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body :not(i):not(svg):not(svg *):not(.fa):not([class*="fa-"]):not(.fas):not(.far):not(.fab):not(.fal):not(.fad) {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+.fa, .fas, .far, .fal, .fad, .fab,
+[class*=" fa-"], [class^="fa-"],
+i.torrent-icon, .footer__icon {
+  font-family: "Font Awesome 6 Pro" !important;
+}
+.fab, [class*="fa-brands"] { font-family: "Font Awesome 6 Brands" !important; }
+.fad, [class*="fa-duotone"] { font-family: "Font Awesome 6 Duotone" !important; }
+
+/* Common page surfaces: no inherited near-black sections. */
+html, body, #app, #wrapper, main, .main-content, .page-content,
+.container, .container-fluid, .content-wrapper {
+  background-color: #CFD4D2;
+  color: #303B40;
+}
+.top-nav, .top-nav__container, .top-nav__inner,
+.top-nav__site-logo, .top-nav__link, .top-nav a,
+.top-nav__icon-bar, .top-nav__stats, .top-nav__ratio-bar,
+.top-nav__icon-bar__icon {
+  background-color: #DDE1DE !important;
+  color: #35434A !important;
+  border-color: #BBC6C2 !important;
+  text-shadow: none !important;
+}
+.top-nav a:hover, .top-nav__link:hover,
+.top-nav__icon-bar__icon:hover {
+  color: #244F68 !important;
+  background-color: #C8D0CE !important;
+  box-shadow: none !important;
+}
+.top-nav__stats *, .top-nav__ratio-bar *, .top-nav__icon-bar * {
+  color: #43545B !important;
+  text-shadow: none !important;
+}
+
+/* Cards, panels, tables and their headings. */
+.panel, .panel__body, .panel__heading,
+.torrent-card, .torrent-card__body, .torrent-card__heading,
+.user-stat-card, .article-card, .post, .post__body, .post__aside,
+.mediahub-card, .playlist-card, .achievement, .donation-card,
+.data-table, .key-value, .key-value__row {
+  color: #303B40 !important;
+  border-color: #B7C2BE !important;
+  box-shadow: 0 2px 7px rgba(35,48,54,.07) !important;
+}
+.panel, .torrent-card, .user-stat-card, .article-card,
+.post, .mediahub-card, .playlist-card, .achievement,
+.donation-card, .data-table, .key-value {
+  background-color: #E1E5E2 !important;
+}
+.panel__heading, .torrent-card__heading, .data-table thead,
+.data-table thead th, .post__head, .post__toolbar,
+.user-stat-card__heading {
+  background-color: #C5CECB !important;
+  color: #293940 !important;
+}
+.data-table tbody tr:nth-child(odd) { background-color: #E1E5E2 !important; }
+.data-table tbody tr:nth-child(even) { background-color: #D5DCDA !important; }
+.data-table tbody tr:hover { background-color: #C9D4D0 !important; }
+
+/* Footer: fix low-contrast pale text on pale background. */
+footer, .footer, #footer, .footer__inner, .footer__content {
+  background: #C2CAC7 !important;
+  color: #35434A !important;
+  border-color: #AEBAB6 !important;
+  text-shadow: none !important;
+}
+footer *, .footer *, #footer *, .footer__inner *, .footer__content * {
+  color: #35434A !important;
+  text-shadow: none !important;
+}
+footer a, .footer a, #footer a { color: #315F78 !important; }
+footer a:hover, .footer a:hover, #footer a:hover { color: #24465A !important; }
+
+/* Make normal text and links legible without flattening semantic status colors. */
+body, p, li, label, small, strong, b, h1, h2, h3, h4, h5, h6,
+.panel__body, .post__body, .bbcode-rendered,
+.torrent-row, .torrent-row a, .torrent-card a,
+.user-stat-card, .article-card, .breadcrumb,
+.key-value__row, .meta, .meta__description {
+  color: #303B40;
+  text-shadow: none !important;
+}
+a, .panel__body a, .post__body a, .bbcode-rendered a {
+  color: #315F78 !important;
+  text-shadow: none !important;
+}
+a:hover, .panel__body a:hover, .post__body a:hover,
+.bbcode-rendered a:hover { color: #24465A !important; }
+.text-muted, .text-secondary, .muted, small.text-muted {
+  color: #59696F !important;
+}
+.text-success, .text-green { color: #52775D !important; }
+.text-danger, .text-red { color: #A94F50 !important; }
+.text-info, .text-blue { color: #315F78 !important; }
+.text-warning, .text-gold, .text-orange { color: #8A682F !important; }
+
+/* Inputs and dropdowns. */
+input, textarea, select, .form-control, .vscomp-toggle-button,
+.vscomp-dropbox, .vscomp-option, .select2-container,
+.select2-dropdown, .select2-results__option {
+  background-color: #E8EBE8 !important;
+  color: #303B40 !important;
+  border-color: #B7C2BE !important;
+}
+input::placeholder, textarea::placeholder { color: #69777B !important; opacity: 1; }
+.vscomp-option:hover, .vscomp-option.focused,
+.select2-results__option--highlighted { background-color: #D1D9D6 !important; color: #293940 !important; }
+
+/* Remove leftover theme-specific decorative spacing and effects. */
+.panel__heading { padding-left: 12px !important; letter-spacing: .2px !important; }
+.panel__heading::before, .top-nav::after, .top-nav__site-logo::after,
+.panel::after, .featured-pane::before, .torrent-card::after,
+.user-stat-card::before, body::before, body::after { content: none !important; display: none !important; }
+.panel, .torrent-card, .article-card, .user-stat-card,
+.mediahub-card, .playlist-card, .achievement { transform: none !important; }
+.panel:hover, .torrent-card:hover, .article-card:hover,
+.user-stat-card:hover, .mediahub-card:hover, .playlist-card:hover,
+.achievement:hover { transform: none !important; box-shadow: 0 2px 7px rgba(35,48,54,.07) !important; }
+hr { background: #B7C2BE !important; }
+:focus-visible { outline: 2px solid #587F96 !important; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  .top-nav, .top-nav__container, .top-nav__inner { background-color: #DDE1DE !important; }
+}
